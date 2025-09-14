@@ -1,0 +1,108 @@
+##### Calculating total Degree days per year
+
+library(dplyr)
+library(lubridate)
+
+# Suppose your dataset is named weather and has columns Date and DD
+
+# Convert Date column from DD/MM/YYYY to Date
+weather$Date <- as.Date(weather$Date, format = "%d/%m/%Y")
+
+# Extract year
+weather$Year <- year(weather$Date)
+
+# Sum DD per year
+annual_dd <- weather %>%
+  group_by(Year) %>%
+  summarise(Total_DD = sum(DD, na.rm = TRUE))
+
+# View result
+print(annual_dd)
+
+# Save to CSV
+write.csv(annual_dd, "annual_degree_days.csv", row.names = FALSE)
+
+
+###############  Calculating Growing degree days
+
+library(dplyr)
+library(lubridate)
+
+# -------------------------
+# 1. Read input files
+# -------------------------
+# Weather file with Date (DD/MM/YYYY) and DD
+weather <- read.csv("weather.csv", stringsAsFactors = FALSE)
+weather$Date <- as.Date(weather$Date, format = "%y/%m/%d")
+
+# Wheat file with Year, sow_date, harvest_date (YYYY-MM-DD) and Yield
+wheat <- read.csv("wheat.csv", stringsAsFactors = FALSE)
+first$sow_date     <- as.Date(first$sow_date, format = "%Y-%m-%d")
+first$harvest_date <- as.Date(first$harvest_date, format = "%Y-%m-%d")
+
+# -------------------------
+# 2. For each wheat season, sum DD & calculate duration
+# -------------------------
+results <- first %>%
+  rowwise() %>%
+  mutate(
+    Total_DD = sum(weather$DD[weather$Date >= sow_date &
+                                weather$Date <= harvest_date],
+                   na.rm = TRUE),
+    Duration_days = as.numeric(harvest_date - sow_date + 1)
+  ) %>%
+  ungroup()
+
+# -------------------------
+# 3. Format dates as DD/MM/YYYY
+# -------------------------
+results <- results %>%
+  mutate(
+    sow_date     = format(sow_date, "%d/%m/%Y"),
+    harvest_date = format(harvest_date, "%d/%m/%Y")
+  )
+
+# -------------------------
+# 4. Save results
+# -------------------------
+write.csv()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
